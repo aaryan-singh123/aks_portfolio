@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AKSByte Subscription Plans</title>
+    <title>Custom Web Applications - Subscription Plans | AKSBytes</title>
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -26,7 +26,7 @@
                         heading: ['Poppins', 'sans-serif'],
                     },
                     colors: {
-                        darkBg: '#09101f', // Header background match
+                        darkBg: '#09101f',
                         brandBlue: '#2563eb',
                         brandGreen: '#16a34a',
                         brandPurple: '#9333ea',
@@ -37,7 +37,6 @@
     </script>
 
     <style>
-        /* Custom Animations & Styles */
         body {
             background-color: #f8fafc;
             overflow-x: hidden;
@@ -51,7 +50,6 @@
             position: relative;
         }
         
-        /* Floating background circles for extra premium feel */
         .hero-pattern::before, .hero-pattern::after {
             content: '';
             position: absolute;
@@ -61,11 +59,11 @@
             z-index: 0;
         }
         .hero-pattern::before {
-            width: 300px; height: 300px;
+            width: 320px; height: 320px;
             top: -100px; left: -100px;
         }
         .hero-pattern::after {
-            width: 400px; height: 400px;
+            width: 420px; height: 420px;
             bottom: -150px; right: -100px;
         }
 
@@ -74,11 +72,26 @@
             z-index: 10;
         }
 
+        /* Hero Immediate Animation */
+        @keyframes heroFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .hero-fade-in {
+            animation: heroFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
         /* Scroll Animations */
         .animate-on-scroll {
             opacity: 0;
-            transform: translateY(40px);
-            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateY(30px);
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .animate-on-scroll.is-visible {
@@ -86,11 +99,9 @@
             transform: translateY(0);
         }
 
-        /* Delays for staggered effect */
         .delay-100 { transition-delay: 100ms; }
         .delay-200 { transition-delay: 200ms; }
         .delay-300 { transition-delay: 300ms; }
-        .delay-400 { transition-delay: 400ms; }
         
         /* Smooth Card Hover Effects */
         .pricing-card {
@@ -101,7 +112,6 @@
             box-shadow: 0 20px 40px -10px rgba(0,0,0,0.1);
         }
         
-        /* Most Popular Card Specific */
         @media (min-width: 1024px) {
             .card-popular {
                 transform: scale(1.05);
@@ -136,16 +146,110 @@
             margin-right: 0.75rem;
             font-size: 1rem;
         }
+        /* Custom Scrollbars & Isolated Scroll */
+        .custom-summary-scroll {
+            max-height: calc(100vh - 6.5rem);
+            overflow-y: auto;
+            overscroll-behavior: contain;
+        }
+        .custom-summary-scroll::-webkit-scrollbar,
+        .custom-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .custom-summary-scroll::-webkit-scrollbar-track,
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #f8fafc;
+            border-radius: 4px;
+        }
+        .custom-summary-scroll::-webkit-scrollbar-thumb,
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-summary-scroll::-webkit-scrollbar-thumb:hover,
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Feature Row hover */
+        .feature-item-row {
+            transition: all 0.2s ease;
+        }
+        .feature-item-row:hover {
+            background-color: #f1f5f9;
+        }
+        .feature-item-row.selected {
+            background-color: #eff6ff;
+            border-color: #bfdbfe;
+        }
+
+        /* Custom checkbox */
+        .custom-checkbox {
+            accent-color: #2563eb;
+            cursor: pointer;
+        }
+
+        /* Plan Card Selection state in Calculator */
+        .calc-plan-card {
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .calc-plan-card.active {
+            border-color: #2563eb;
+            background-color: #eff6ff;
+            box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.15);
+        }
+
+        /* Collapsible accordion transition */
+        .accordion-content {
+            transition: max-height 0.3s ease-out, opacity 0.2s ease-out;
+            max-height: 2000px;
+            overflow: hidden;
+        }
+        .accordion-content.collapsed {
+            max-height: 0;
+            opacity: 0;
+        }
     </style>
 </head>
 <body class="font-sans antialiased text-slate-800 selection:bg-brandBlue selection:text-white">
 
+    <!-- Top Navigation Bar -->
+    <nav class="bg-darkBg/95 backdrop-blur-md border-b border-slate-800/80 sticky top-0 z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <a href="../index.html" class="flex items-center gap-2 group text-white">
+                    <img src="../img/AKSByte_Logo.png" alt="AKSBytes Logo" class="h-10 w-auto object-contain group-hover:scale-105 transition-transform" onerror="this.src='https://placehold.co/120x40/2563eb/ffffff?text=AKSBytes'">
+                    <span class="font-heading font-bold text-lg tracking-wider hidden sm:inline-block">AKSBytes</span>
+                </a>
+                <span class="text-slate-500 hidden sm:inline-block">|</span>
+                <span class="text-xs md:text-sm font-medium text-slate-300 hidden sm:inline-block">Custom Web Applications</span>
+            </div>
+
+            <div class="flex items-center gap-3 sm:gap-4">
+                
+                <a href="../index.html" class="text-xs sm:text-sm text-slate-300 hover:text-white px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5">
+                    <i class="fas fa-arrow-left text-xs"></i> Portfolio
+                </a>
+                <a href="#calculator" class="inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-xs sm:text-sm font-semibold px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl shadow-lg shadow-blue-500/25 transition-all">
+                    <i class="fas fa-calculator text-xs"></i> Custom Plan Calculator
+                </a>
+            </div>
+        </div>
+    </nav>
+
     <!-- Header Section -->
     <header class="hero-pattern pt-20 pb-40 px-6 text-center overflow-hidden">
-        <div class="relative-z max-w-4xl mx-auto animate-on-scroll">
+        <div class="relative-z max-w-4xl mx-auto hero-fade-in">
             <h2 class="text-brandBlue font-heading font-bold tracking-widest uppercase text-sm md:text-base mb-2">AKSBytes</h2>
+            
             <h1 class="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-white mb-6">Custom Web Applications</h1>
-            <p class="text-slate-300 text-lg md:text-xl max-w-2xl mx-auto font-light">Subscription Plans</p>
+            <p class="text-slate-300 text-lg md:text-xl max-w-2xl mx-auto font-light mb-6">Subscription Plans</p>
+            <div>
+                <a href="#calculator" class="inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold text-sm px-6 py-3 rounded-xl shadow-lg shadow-blue-500/30 transition-all">
+                    <i class="fas fa-calculator"></i> Build Your Custom Plan <i class="fas fa-arrow-down text-xs"></i>
+                </a>
+            </div>
         </div>
     </header>
 
@@ -175,17 +279,15 @@
                     <li><i class="fa-solid fa-circle-check text-brandBlue"></i> Bug fixes included</li>
                     <li><i class="fa-solid fa-circle-check text-brandBlue"></i> Customer Support</li>
                     <li><i class="fa-solid fa-circle-check text-brandBlue"></i> One-time training <br> <span class="text-slate-500 text-sm">(1 week, 1 hour/day)</span></li>
-                    <!-- <li><i class="fa-solid fa-circle-check text-brandBlue"></i> Personal portfolio </li> -->
                 </ul>
 
-                <button class="w-full bg-brandBlue hover:bg-blue-700 text-white font-semibold py-3.5 rounded-xl transition-colors duration-300 shadow-lg shadow-blue-500/30">
+                <button onclick="selectCalculatorPlan('basic')" class="w-full bg-brandBlue hover:bg-blue-700 text-white font-semibold py-3.5 rounded-xl transition-colors duration-300 shadow-lg shadow-blue-500/30 text-center block">
                     Choose Basic
                 </button>
             </div>
 
             <!-- Growth Plan (Most Popular) -->
             <div class="pricing-card card-popular animate-on-scroll delay-200 bg-white rounded-3xl p-8 shadow-2xl border-2 border-brandGreen flex flex-col h-full relative">
-                <!-- Most Popular Badge -->
                 <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-brandGreen text-white font-bold text-xs uppercase tracking-wider py-1.5 px-4 rounded-full shadow-md z-10 whitespace-nowrap">
                     MOST POPULAR
                 </div>
@@ -212,10 +314,9 @@
                     <li><i class="fa-solid fa-circle-check text-brandGreen"></i> Customer Support</li>
                     <li><i class="fa-solid fa-circle-check text-brandGreen"></i> Minor Feature Updates</li>
                     <li><i class="fa-solid fa-circle-check text-brandGreen"></i> Data Migration</li>
-                    <!-- <li><i class="fa-solid fa-circle-check text-brandGreen"></i> Personal Portfolio</li> -->
                 </ul>
 
-                <button class="w-full bg-brandGreen hover:bg-green-700 text-white font-semibold py-3.5 rounded-xl transition-colors duration-300 shadow-lg shadow-green-500/30">
+                <button onclick="selectCalculatorPlan('growth')" class="w-full bg-brandGreen hover:bg-green-700 text-white font-semibold py-3.5 rounded-xl transition-colors duration-300 shadow-lg shadow-green-500/30 text-center block">
                     Choose Growth
                 </button>
             </div>
@@ -243,10 +344,9 @@
                     <li><i class="fa-solid fa-circle-check text-brandPurple"></i> 1 year free bug fixes</li>
                     <li><i class="fa-solid fa-circle-check text-brandPurple"></i> Minor Feature Updates</li>
                     <li><i class="fa-solid fa-circle-check text-brandPurple"></i> Data Migration</li>
-                    <!-- <li><i class="fa-solid fa-circle-check text-brandPurple"></i> Personal Portfolio</li> -->
                 </ul>
 
-                <button class="w-full bg-brandPurple hover:bg-purple-700 text-white font-semibold py-3.5 rounded-xl transition-colors duration-300 shadow-lg shadow-purple-500/30">
+                <button onclick="selectCalculatorPlan('lifetime')" class="w-full bg-brandPurple hover:bg-purple-700 text-white font-semibold py-3.5 rounded-xl transition-colors duration-300 shadow-lg shadow-purple-500/30 text-center block">
                     Choose Lifetime
                 </button>
             </div>
@@ -256,31 +356,23 @@
 
     <!-- Additional Services Section -->
     <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
-        
-        <!-- Section Header -->
         <div class="text-center mb-12 animate-on-scroll">
-            <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-white shadow-md border border-gray-100 text-slate-600 text-xl mb-4 relative z-10">
-                <i class="fa-solid fa-gear"></i>
-            </div>
-            <!-- Decorative line behind gear -->
-            <div class="relative w-full max-w-xs mx-auto -mt-10 mb-8 border-t border-dashed border-gray-300 -z-10"></div>
-            
-            <h2 class="text-3xl font-heading font-bold text-slate-800 mb-2 mt-4">Additional Services</h2>
-            <p class="text-slate-500">Flexible add-ons to meet your business needs.</p>
+            <h3 class="text-brandBlue font-heading font-bold tracking-wider uppercase text-sm mb-2">Enhance Your Experience</h3>
+            <h2 class="text-3xl md:text-4xl font-heading font-bold text-slate-800">Additional Services</h2>
+            <p class="text-slate-500 mt-2">Optional add-ons to customize and scale your software system.</p>
         </div>
 
-        <!-- Services Grid -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            
+
             <!-- Service 1: Extra Training -->
             <div class="service-card animate-on-scroll delay-100 bg-white rounded-2xl p-6 flex items-center justify-between">
                 <div class="flex items-center gap-4">
                     <div class="w-12 h-12 rounded-full bg-blue-100 text-brandBlue flex items-center justify-center text-xl shrink-0">
-                        <i class="fa-solid fa-graduation-cap"></i>
+                        <i class="fa-solid fa-chalkboard-user"></i>
                     </div>
                     <div>
                         <h4 class="font-heading font-bold text-slate-800">Extra Training</h4>
-                        <p class="text-sm text-slate-500">1 hour/day</p>
+                        <p class="text-sm text-slate-500 mt-1">1 hour per day <br><span class="text-slate-600">(Weekly basis)</span></p>
                     </div>
                 </div>
                 <div class="text-right shrink-0">
@@ -289,21 +381,15 @@
                 </div>
             </div>
 
-            <!-- Service 2: Simple Feature Add -->
-            <div class="service-card animate-on-scroll delay-200 bg-white rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                <div class="flex items-start sm:items-center gap-4 w-full">
+            <!-- Service 2: Logo and Branding -->
+            <div class="service-card animate-on-scroll delay-200 bg-white rounded-2xl p-6 flex items-center justify-between">
+                <div class="flex items-center gap-4">
                     <div class="w-12 h-12 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center text-xl shrink-0">
-                        <i class="fa-solid fa-plus"></i>
+                        <i class="fa-solid fa-palette"></i>
                     </div>
-                    <div class="flex-1">
-                        <h4 class="font-heading font-bold text-slate-800">Simple Feature Add</h4>
-                        <p class="text-xs text-slate-500 mb-1 mt-1">Examples:</p>
-                        <div class="flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-600">
-                            <span class="flex items-center gap-1"><span class="w-1 h-1 bg-slate-400 rounded-full"></span> Add extra field</span>
-                            <span class="flex items-center gap-1"><span class="w-1 h-1 bg-slate-400 rounded-full"></span> Change logo</span>
-                            <span class="flex items-center gap-1"><span class="w-1 h-1 bg-slate-400 rounded-full"></span> Add simple report</span>
-                            <span class="flex items-center gap-1"><span class="w-1 h-1 bg-slate-400 rounded-full"></span> Button changes</span>
-                        </div>
+                    <div>
+                        <h4 class="font-heading font-bold text-slate-800">Logo and Branding</h4>
+                        <p class="text-sm text-slate-500 mt-1">Add your own logo & branding<br><span class="text-slate-600">to the software</span></p>
                     </div>
                 </div>
                 <div class="text-right shrink-0 self-start sm:self-center">
@@ -311,21 +397,15 @@
                 </div>
             </div>
 
-            <!-- Service 3: Complex Feature Add -->
-            <div class="service-card animate-on-scroll delay-300 bg-white rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                <div class="flex items-start sm:items-center gap-4 w-full">
+            <!-- Service 3: Domain Integration -->
+            <div class="service-card animate-on-scroll delay-100 bg-white rounded-2xl p-6 flex items-center justify-between">
+                <div class="flex items-center gap-4">
                     <div class="w-12 h-12 rounded-full bg-green-100 text-brandGreen flex items-center justify-center text-xl shrink-0">
-                        <i class="fa-solid fa-puzzle-piece"></i>
+                        <i class="fa-solid fa-globe"></i>
                     </div>
-                    <div class="flex-1">
-                        <h4 class="font-heading font-bold text-slate-800">Complex Feature Add</h4>
-                        <p class="text-xs text-slate-500 mb-1 mt-1">Examples:</p>
-                        <div class="flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-600">
-                            <span class="flex items-center gap-1"><span class="w-1 h-1 bg-slate-400 rounded-full"></span> Payment integration</span>
-                            <span class="flex items-center gap-1"><span class="w-1 h-1 bg-slate-400 rounded-full"></span> New dashboard</span>
-                            <span class="flex items-center gap-1"><span class="w-1 h-1 bg-slate-400 rounded-full"></span> New attendance system</span>
-                            <span class="flex items-center gap-1"><span class="w-1 h-1 bg-slate-400 rounded-full"></span> New analytics module</span>
-                        </div>
+                    <div>
+                        <h4 class="font-heading font-bold text-slate-800">Domain Integration</h4>
+                        <p class="text-sm text-slate-500 mt-1">Connect your own custom domain<br><span class="text-slate-600">(e.g., yourcompany.com)</span></p>
                     </div>
                 </div>
                 <div class="text-right shrink-0 self-start sm:self-center">
@@ -334,14 +414,14 @@
                 </div>
             </div>
 
-            <!-- Service 4: After Lifetime Bug Support -->
-            <div class="service-card animate-on-scroll delay-400 bg-white rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                <div class="flex items-start sm:items-center gap-4 w-full">
+            <!-- Service 4: Bug Support Maintenance -->
+            <div class="service-card animate-on-scroll delay-200 bg-white rounded-2xl p-6 flex items-center justify-between">
+                <div class="flex items-center gap-4">
                     <div class="w-12 h-12 rounded-full bg-orange-100 text-orange-500 flex items-center justify-center text-xl shrink-0">
-                        <i class="fa-solid fa-wrench"></i>
+                        <i class="fa-solid fa-bug-slash"></i>
                     </div>
-                    <div class="flex-1">
-                        <h4 class="font-heading font-bold text-slate-800">After Lifetime Bug Support Ends</h4>
+                    <div>
+                        <h4 class="font-heading font-bold text-slate-800">Bug Support Maintenance</h4>
                         <div class="mt-1 space-y-0.5">
                             <p class="text-sm text-slate-600">₹199 per issue</p>
                             <p class="text-xs text-slate-400 font-bold">OR</p>
@@ -356,15 +436,15 @@
                 </div>
             </div>
 
-            <!-- Service 5: Custom Branding -->
+            <!-- Service 5: Role & Permission Setup -->
             <div class="service-card animate-on-scroll delay-100 bg-white rounded-2xl p-6 flex items-center justify-between">
                 <div class="flex items-center gap-4">
                     <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-500 flex items-center justify-center text-xl shrink-0">
-                        <i class="fa-solid fa-paint-roller"></i>
+                        <i class="fa-solid fa-shield-halved"></i>
                     </div>
                     <div>
-                        <h4 class="font-heading font-bold text-slate-800">Custom Branding</h4>
-                        <p class="text-sm text-slate-500 mt-1">If someone wants:<br><span class="text-slate-600">their logo, their brand colors</span></p>
+                        <h4 class="font-heading font-bold text-slate-800">Role & Permission Setup</h4>
+                        <p class="text-sm text-slate-500 mt-1">Configure advanced user roles<br><span class="text-slate-600">Admin, Staff, Manager etc.</span></p>
                     </div>
                 </div>
                 <div class="text-right shrink-0">
@@ -380,7 +460,7 @@
                     </div>
                     <div>
                         <h4 class="font-heading font-bold text-slate-800">Data Migration</h4>
-                        <p class="text-sm text-slate-500 mt-1">Transfer your data<br><span class="text-slate-600">to you database/ file to software</span></p>
+                        <p class="text-sm text-slate-500 mt-1">Transfer your data<br><span class="text-slate-600">to your database/ file to software</span></p>
                     </div>
                 </div>
                 <div class="text-right shrink-0">
@@ -391,6 +471,325 @@
         </div>
     </section>
 
+    <!-- Interactive Custom Plan Calculator Section -->
+    <section id="calculator" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-slate-200">
+        
+        <div class="text-center mb-12">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-400/20 text-brandBlue text-xs md:text-sm font-semibold mb-3">
+                <i class="fas fa-calculator"></i> Interactive Plan Builder
+            </div>
+            <h2 class="text-3xl md:text-4xl font-heading font-bold text-slate-800">Custom Web Application Plan Calculator</h2>
+            <p class="text-slate-500 max-w-2xl mx-auto mt-2 text-sm sm:text-base">Configure your business web application with bespoke CRM, billing, reporting, and operational modules.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Left Column: Controls & Features (8 Cols) -->
+            <div class="lg:col-span-8 space-y-8">
+
+                <!-- Step 1: Select Base Plan -->
+                <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-slate-200">
+                    <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-100">
+                        <div>
+                            <span class="text-xs font-bold text-brandBlue uppercase tracking-wider">Step 1</span>
+                            <h3 class="font-heading text-xl font-bold text-slate-800">Select Base Plan</h3>
+                        </div>
+                        <span class="text-xs bg-slate-100 text-slate-600 px-3 py-1 rounded-full font-medium">1 Required</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" id="planCardsContainer">
+                        <!-- Basic Plan Option -->
+                        <div onclick="setPlan('basic')" id="card-plan-basic" class="calc-plan-card border-2 border-slate-200 rounded-2xl p-5 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <h4 class="font-heading font-bold text-slate-800">Basic</h4>
+                                    <span class="w-4 h-4 rounded-full border-2 border-slate-300 flex items-center justify-center plan-radio-dot"></span>
+                                </div>
+                                <p class="text-xs text-slate-500 mb-3">Startup setup</p>
+                            </div>
+                            <div>
+                                <div class="font-heading font-bold text-lg text-slate-800">₹149 <span class="text-xs font-normal text-slate-500">/mo</span></div>
+                                <div class="text-[11px] text-slate-400">₹1,490 /year</div>
+                            </div>
+                        </div>
+
+                        <!-- Growth Plan Option -->
+                        <div onclick="setPlan('growth')" id="card-plan-growth" class="calc-plan-card active border-2 border-brandGreen rounded-2xl p-5 flex flex-col justify-between relative bg-green-50/40">
+                            <span class="absolute -top-2.5 right-4 bg-brandGreen text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">Popular</span>
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <h4 class="font-heading font-bold text-brandGreen">Growth</h4>
+                                    <span class="w-4 h-4 rounded-full border-2 border-brandGreen bg-brandGreen flex items-center justify-center plan-radio-dot"></span>
+                                </div>
+                                <p class="text-xs text-slate-500 mb-3">Multi-staff training</p>
+                            </div>
+                            <div>
+                                <div class="font-heading font-bold text-lg text-slate-800">₹399 <span class="text-xs font-normal text-slate-500">/mo</span></div>
+                                <div class="text-[11px] text-slate-400">₹3,990 /year</div>
+                            </div>
+                        </div>
+
+                        <!-- Lifetime Plan Option -->
+                        <div onclick="setPlan('lifetime')" id="card-plan-lifetime" class="calc-plan-card border-2 border-slate-200 rounded-2xl p-5 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <h4 class="font-heading font-bold text-brandPurple">Lifetime</h4>
+                                    <span class="w-4 h-4 rounded-full border-2 border-slate-300 flex items-center justify-center plan-radio-dot"></span>
+                                </div>
+                                <p class="text-xs text-slate-500 mb-3">One-time payment</p>
+                            </div>
+                            <div>
+                                <div class="font-heading font-bold text-lg text-slate-800">₹4,999 <span class="text-xs font-normal text-slate-500">one-time</span></div>
+                                <div class="text-[11px] text-purple-600 font-semibold">Use Forever</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Choose Billing Cycle -->
+                <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-slate-200" id="billingCycleSection">
+                    <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-100">
+                        <div>
+                            <span class="text-xs font-bold text-brandBlue uppercase tracking-wider">Step 2</span>
+                            <h3 class="font-heading text-xl font-bold text-slate-800">Choose Subscription Billing Cycle</h3>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-4" id="billingCycleOptions">
+                        <label onclick="setBillingCycle('monthly')" class="flex-1 cursor-pointer" id="opt-cycle-monthly">
+                            <input type="radio" name="billingCycle" value="monthly" id="cycle-monthly" class="sr-only">
+                            <div id="cycle-monthly-box" class="p-4 rounded-2xl border-2 border-brandBlue bg-blue-50/50 flex items-center justify-between transition-all">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-5 h-5 rounded-full border-2 border-brandBlue bg-brandBlue flex items-center justify-center text-white text-xs">
+                                        <i class="fas fa-check text-[10px]"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-slate-800 text-sm">Monthly Subscription</div>
+                                        <div class="text-xs text-slate-500">Pay month-to-month, cancel anytime</div>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-semibold text-brandBlue bg-white px-2.5 py-1 rounded-lg border border-blue-100">Flexible</span>
+                            </div>
+                        </label>
+
+                        <label onclick="setBillingCycle('annual')" class="flex-1 cursor-pointer" id="opt-cycle-annual">
+                            <input type="radio" name="billingCycle" value="annual" id="cycle-annual" class="sr-only">
+                            <div id="cycle-annual-box" class="p-4 rounded-2xl border-2 border-slate-200 bg-white flex items-center justify-between transition-all">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center text-white text-xs">
+                                        <i class="fas fa-check text-[10px] hidden"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-slate-800 text-sm">Annual Subscription</div>
+                                        <div class="text-xs text-slate-500">12 Months bundled upfront</div>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">Save ~17%</span>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div id="lifetimeCycleNotice" class="hidden p-4 rounded-2xl bg-purple-50 border border-purple-200 text-purple-900 text-sm flex items-center gap-3">
+                        <i class="fas fa-crown text-purple-600 text-lg"></i>
+                        <div>
+                            <span class="font-bold">Lifetime Ownership Selected:</span> No recurring monthly or annual subscription fees. One-time license fee includes 1 year bug fixes and lifetime software use.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Select Custom Web Application Modules & Add-Ons -->
+                <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-slate-200">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-100">
+                        <div>
+                            <span class="text-xs font-bold text-brandBlue uppercase tracking-wider">Step 3</span>
+                            <h3 class="font-heading text-xl font-bold text-slate-800">Select Add-On Modules & Features</h3>
+                            <p class="text-xs text-slate-500">Pick any specific module to tailor your web application.</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="toggleAllAccordions(true)" class="text-xs text-brandBlue hover:underline font-medium">Expand All</button>
+                            <span class="text-slate-300">|</span>
+                            <button onclick="toggleAllAccordions(false)" class="text-xs text-slate-500 hover:underline font-medium">Collapse All</button>
+                        </div>
+                    </div>
+
+                    <!-- Search Filter Bar -->
+                    <div class="mb-6 relative">
+                        <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-400 text-sm"></i>
+                        <input type="text" id="featureSearchInput" oninput="filterFeatures(this.value)" placeholder="Search modules (e.g. CRM, Inventory, Invoicing, Roles, Export)..." class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-11 pr-4 py-3 text-sm focus:outline-none focus:border-brandBlue focus:bg-white transition-all">
+                        <span id="searchResultCount" class="absolute right-4 top-1/2 transform -translate-y-1/2 text-xs text-slate-400 hidden"></span>
+                    </div>
+
+                    <!-- Category Accordions Container with Independent Scroll -->
+                    <div class="space-y-4 max-h-[620px] overflow-y-auto overscroll-contain pr-2 custom-scroll isolated-scroll" id="categoriesContainer">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Right Column: Sticky Live Price Summary (4 Cols) -->
+            <div class="lg:col-span-4 sticky top-24 space-y-6">
+                
+                <div class="bg-white rounded-3xl p-6 shadow-xl border border-slate-200/90 relative overflow-hidden custom-summary-scroll isolated-scroll" id="summaryScrollContainer">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 rounded-full blur-2xl -z-10"></div>
+                    
+                    <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+                        <h3 class="font-heading font-bold text-lg text-slate-800">Plan Summary</h3>
+                        <span id="summaryBadgeCycle" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-green-50 text-brandGreen border border-green-100 uppercase">Monthly</span>
+                    </div>
+
+                    <!-- Selected Plan Overview -->
+                    <div class="bg-slate-50 rounded-2xl p-4 mb-4 border border-slate-100">
+                        <div class="flex justify-between items-start mb-1">
+                            <div>
+                                <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Base Plan</span>
+                                <h4 class="font-heading font-bold text-base text-slate-800" id="summaryPlanName">Growth Plan</h4>
+                            </div>
+                            <span class="text-xs font-bold text-brandGreen" id="summaryPlanMonthly">₹399/mo</span>
+                        </div>
+                        <div class="flex justify-between items-center text-xs text-slate-500 mt-2 pt-2 border-t border-slate-200/60">
+                            <span>Base Software Fee:</span>
+                            <span class="font-semibold text-slate-700" id="summarySetupFee">₹0</span>
+                        </div>
+                    </div>
+
+                    <!-- Selected Addons List -->
+                    <div class="mb-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-bold text-slate-600 uppercase tracking-wider">
+                                Selected Add-ons (<span id="summaryAddonCount">0</span>)
+                            </span>
+                            <button onclick="clearAllAddons()" id="clearAddonsBtn" class="text-[11px] text-rose-500 hover:underline hidden">Clear All</button>
+                        </div>
+                        
+                        <div id="summaryAddonList" class="space-y-1.5 pr-1 text-xs">
+                            <div class="text-slate-400 italic py-2 text-center bg-slate-50 rounded-xl">No additional modules selected yet.</div>
+                        </div>
+                    </div>
+
+                    <!-- Calculation Totals Breakdown -->
+                    <div class="border-t border-slate-100 pt-4 space-y-2.5 text-sm mb-6">
+                        <div class="flex justify-between text-slate-600">
+                            <span>Base Plan Setup/License:</span>
+                            <span class="font-semibold" id="sumSetupFee">₹0</span>
+                        </div>
+                        <div class="flex justify-between text-slate-600">
+                            <span>Modules & Add-ons (One-Time):</span>
+                            <span class="font-semibold" id="sumAddonsTotal">₹0</span>
+                        </div>
+                        <div class="flex justify-between text-slate-800 font-medium pt-1 border-t border-dashed border-slate-200">
+                            <span>Total One-Time Charges:</span>
+                            <span class="font-bold text-brandBlue" id="sumOneTimeTotal">₹0</span>
+                        </div>
+                        <div class="flex justify-between text-slate-600" id="rowRecurringAmount">
+                            <span id="sumRecurringLabel">Monthly Subscription:</span>
+                            <span class="font-semibold" id="sumRecurringAmount">₹399</span>
+                        </div>
+                    </div>
+
+                    <!-- Total Project Value & Milestone Breakdown Box -->
+                    <div class="bg-gradient-to-br from-slate-900 to-indigo-950 text-white rounded-2xl p-4 mb-5 shadow-inner">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-xs text-slate-300">Total Project Value</span>
+                            <span class="text-[10px] bg-white/10 px-2 py-0.5 rounded text-slate-300" id="sumPeriodNote">Includes 1st month's sub</span>
+                        </div>
+                        <div class="font-heading text-2xl font-extrabold tracking-tight text-white" id="sumFirstPayment">₹399</div>
+                        
+                        <!-- Milestone Breakdown Box -->
+                        <div class="mt-3 pt-3 border-t border-white/10 space-y-2 text-xs">
+                            <div class="flex justify-between items-center bg-blue-600/30 border border-blue-400/30 p-2 rounded-xl">
+                                <div>
+                                    <div class="font-bold text-blue-200 text-[11px] uppercase">Advance Payable Now (50% Setup)</div>
+                                    <div class="text-[10px] text-slate-300">To start architecture & deployment</div>
+                                </div>
+                                <span class="font-heading font-black text-base text-blue-300" id="sumAdvanceNow">₹200</span>
+                            </div>
+                            <div class="flex justify-between items-center bg-white/5 p-2 rounded-xl border border-white/5">
+                                <div>
+                                    <div class="font-bold text-slate-300 text-[11px] uppercase">Balance on Delivery</div>
+                                    <div class="text-[10px] text-slate-400">Remaining 50% setup + Modules + Sub</div>
+                                </div>
+                                <span class="font-heading font-bold text-sm text-white" id="sumBalanceDelivery">₹199</span>
+                            </div>
+                        </div>
+
+                        <div class="text-[10px] text-rose-300 mt-2 font-medium flex items-center gap-1">
+                            <i class="fas fa-shield-alt text-[10px]"></i> Strictly Non-Refundable Policy once work commences.
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="space-y-3">
+                        <button onclick="openQuotationModal()" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-blue-500/25 transition-all flex items-center justify-center gap-2">
+                            <i class="fas fa-file-invoice"></i> Generate Quotation
+                        </button>
+                        <button onclick="clearAllAddons()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold py-2.5 rounded-xl transition-all flex items-center justify-center gap-1.5">
+                            <i class="fas fa-rotate-left text-xs"></i> Reset Selections
+                        </button>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-400 text-center">
+                        <i class="fas fa-shield-halved text-brandBlue mr-1"></i> Official AKSBytes Estimate. No hidden fees.
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Client Details Modal for Quotation Generation -->
+    <div id="quotationModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 md:p-8 max-w-lg w-full shadow-2xl border border-slate-100 transform transition-all">
+            <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-blue-100 text-brandBlue flex items-center justify-center">
+                        <i class="fas fa-file-invoice text-sm"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-slate-800">Generate Official Quotation</h3>
+                </div>
+                <button onclick="closeQuotationModal()" class="text-slate-400 hover:text-slate-600 text-lg">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <p class="text-xs text-slate-500 mb-6">
+                Please enter your information to generate an itemized custom web application quotation and official estimate.
+            </p>
+
+            <form id="quotationForm" onsubmit="handleQuotationSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Your Full Name <span class="text-rose-500">*</span></label>
+                    <input type="text" id="clientName" required placeholder="e.g. Amit Sharma" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-brandBlue focus:bg-white transition-all">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Business / Company Name</label>
+                    <input type="text" id="clientCompany" placeholder="e.g. Acme Technologies" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-brandBlue focus:bg-white transition-all">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Email Address <span class="text-rose-500">*</span></label>
+                        <input type="email" id="clientEmail" required placeholder="amit@example.com" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-brandBlue focus:bg-white transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Phone / WhatsApp</label>
+                        <input type="tel" id="clientPhone" placeholder="+91 98765 43210" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-brandBlue focus:bg-white transition-all">
+                    </div>
+                </div>
+
+                <div class="pt-2">
+                    <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold py-3 rounded-xl shadow-lg shadow-blue-500/25 transition-all flex items-center justify-center gap-2 text-sm">
+                        <i class="fas fa-file-pdf"></i> View & Print Official Quotation
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- Footer Trust Banner -->
     <div class="max-w-4xl mx-auto px-4 pb-12 text-center animate-on-scroll">
         <div class="inline-flex flex-col sm:flex-row items-center justify-center gap-3 bg-blue-50/50 border border-blue-100 rounded-2xl py-4 px-6 md:px-8 shadow-sm">
@@ -399,28 +798,590 @@
         </div>
     </div>
 
-    <!-- JavaScript for Scroll Animations -->
+    <!-- JavaScript for Calculator & Animations -->
     <script>
-        // Use Intersection Observer API to trigger animations when elements come into view
-        document.addEventListener("DOMContentLoaded", () => {
-            const observerOptions = {
-                root: null,
-                rootMargin: '0px',
-                threshold: 0.15 // Trigger when 15% of the element is visible
+        const PRICING_DATA = {
+            plans: {
+                basic: {
+                    id: 'basic',
+                    name: 'Basic Plan',
+                    setupFee: 0,
+                    monthly: 149,
+                    annual: 1490,
+                    color: 'text-brandBlue'
+                },
+                growth: {
+                    id: 'growth',
+                    name: 'Growth Plan',
+                    setupFee: 0,
+                    monthly: 399,
+                    annual: 3990,
+                    color: 'text-brandGreen'
+                },
+                lifetime: {
+                    id: 'lifetime',
+                    name: 'Lifetime License',
+                    setupFee: 4999,
+                    monthly: 0,
+                    annual: 0,
+                    color: 'text-brandPurple'
+                }
+            },
+            categories: [
+                {
+                    id: 'business_modules',
+                    name: 'Core Business Modules',
+                    icon: 'fa-cube',
+                    features: [
+                        { id: 'app_crm', name: 'Customer Relationship Management (CRM)', price: 999 },
+                        { id: 'app_employee', name: 'Employee & Staff Management', price: 999 },
+                        { id: 'app_inventory', name: 'Inventory & Product Stock Management', price: 1499 },
+                        { id: 'app_billing', name: 'Billing & Invoice Generation System', price: 1499 },
+                        { id: 'app_expense', name: 'Expense & Financial Payment Tracking', price: 999 },
+                        { id: 'app_booking', name: 'Appointment & Booking Management', price: 1499 },
+                        { id: 'app_task', name: 'Task & Workflow Management System', price: 999 },
+                        { id: 'app_docs', name: 'Document & Digital Asset Management', price: 999 },
+                        { id: 'app_dash', name: 'Interactive Dashboard & Data Analytics', price: 799 },
+                        { id: 'app_export', name: 'Excel / CSV Import & Export System', price: 499 }
+                    ]
+                },
+                {
+                    id: 'additional_services',
+                    name: 'Additional Services & Maintenance',
+                    icon: 'fa-toolbox',
+                    features: [
+                        { id: 'srv_training', name: 'Extra Staff Training (Weekly basis, 1 hr/day)', price: 500 },
+                        { id: 'srv_branding', name: 'Logo and Corporate Custom Branding', price: 499 },
+                        { id: 'srv_domain', name: 'Domain Integration (Connect your custom domain)', price: 799 },
+                        { id: 'srv_bug_issue', name: 'Bug Support Maintenance (Per Issue)', price: 199 },
+                        { id: 'srv_bug_annual', name: 'Bug Support Maintenance Plan (Annual)', price: 999 },
+                        { id: 'srv_roles', name: 'Role & Permission Setup (Admin, Staff, Manager)', price: 499 },
+                        { id: 'srv_migration', name: 'Data Migration (Import files/database to software)', price: 999 }
+                    ]
+                },
+                {
+                    id: 'communication',
+                    name: 'Online Portals & Integrations',
+                    icon: 'fa-comments',
+                    features: [
+                        { id: 'com_portal', name: 'Client & User Self-Service Portal', price: 999 },
+                        { id: 'com_whatsapp', name: 'WhatsApp Business API Alerts & Notifications', price: 499 },
+                        { id: 'com_sms_email', name: 'Automated SMS & Email Alerts Gateway', price: 499 },
+                        { id: 'com_payment', name: 'Payment Gateway Integration (Razorpay, UPI)', price: 2499 },
+                        { id: 'com_security', name: 'Two-Factor Authentication (2FA) & Session Security', price: 999 }
+                    ]
+                }
+            ]
+        };
+
+        let calculatorState = {
+            planId: 'growth',
+            billingCycle: 'monthly',
+            selectedAddons: new Map() // id -> { name, price, category }
+        };
+
+        function formatINR(number) {
+            return new Intl.NumberFormat('en-IN', {
+                style: 'currency',
+                currency: 'INR',
+                maximumFractionDigits: 0
+            }).format(number);
+        }
+
+        // Smooth scroll to calculator and pre-select plan
+        function selectCalculatorPlan(planId) {
+            setPlan(planId);
+            const calcElement = document.getElementById('calculator');
+            if (calcElement) {
+                calcElement.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function setPlan(planId) {
+            calculatorState.planId = planId;
+
+            // Update plan card styles
+            document.querySelectorAll('.calc-plan-card').forEach(c => {
+                c.classList.remove('active', 'border-brandBlue', 'border-brandGreen', 'border-brandPurple', 'bg-blue-50/40', 'bg-green-50/40', 'bg-purple-50/40');
+                c.classList.add('border-slate-200');
+                const dot = c.querySelector('.plan-radio-dot');
+                if (dot) {
+                    dot.className = 'w-4 h-4 rounded-full border-2 border-slate-300 flex items-center justify-center plan-radio-dot';
+                }
+            });
+
+            const activeCard = document.getElementById(`card-plan-${planId}`);
+            if (activeCard) {
+                activeCard.classList.remove('border-slate-200');
+                activeCard.classList.add('active');
+                const dot = activeCard.querySelector('.plan-radio-dot');
+                if (planId === 'basic') {
+                    activeCard.classList.add('border-brandBlue', 'bg-blue-50/40');
+                    if (dot) dot.className = 'w-4 h-4 rounded-full border-2 border-brandBlue bg-brandBlue flex items-center justify-center plan-radio-dot';
+                } else if (planId === 'growth') {
+                    activeCard.classList.add('border-brandGreen', 'bg-green-50/40');
+                    if (dot) dot.className = 'w-4 h-4 rounded-full border-2 border-brandGreen bg-brandGreen flex items-center justify-center plan-radio-dot';
+                } else if (planId === 'lifetime') {
+                    activeCard.classList.add('border-brandPurple', 'bg-purple-50/40');
+                    if (dot) dot.className = 'w-4 h-4 rounded-full border-2 border-brandPurple bg-brandPurple flex items-center justify-center plan-radio-dot';
+                }
+            }
+
+            // Lifetime plan handles billing cycle
+            const billingOptions = document.getElementById('billingCycleOptions');
+            const lifetimeNotice = document.getElementById('lifetimeCycleNotice');
+            if (planId === 'lifetime') {
+                calculatorState.billingCycle = 'lifetime';
+                if (billingOptions) billingOptions.classList.add('hidden');
+                if (lifetimeNotice) lifetimeNotice.classList.remove('hidden');
+            } else {
+                if (calculatorState.billingCycle === 'lifetime') {
+                    calculatorState.billingCycle = 'monthly';
+                }
+                if (billingOptions) billingOptions.classList.remove('hidden');
+                if (lifetimeNotice) lifetimeNotice.classList.add('hidden');
+                setBillingCycle(calculatorState.billingCycle);
+            }
+
+            updateTotals();
+        }
+
+        function setBillingCycle(cycle) {
+            if (calculatorState.planId === 'lifetime') return;
+            calculatorState.billingCycle = cycle;
+
+            const mBox = document.getElementById('cycle-monthly-box');
+            const aBox = document.getElementById('cycle-annual-box');
+
+            if (cycle === 'monthly') {
+                if (mBox) mBox.className = 'p-4 rounded-2xl border-2 border-brandBlue bg-blue-50/50 flex items-center justify-between transition-all';
+                if (aBox) aBox.className = 'p-4 rounded-2xl border-2 border-slate-200 bg-white flex items-center justify-between transition-all';
+            } else {
+                if (mBox) mBox.className = 'p-4 rounded-2xl border-2 border-slate-200 bg-white flex items-center justify-between transition-all';
+                if (aBox) aBox.className = 'p-4 rounded-2xl border-2 border-brandGreen bg-green-50/50 flex items-center justify-between transition-all';
+            }
+
+            updateTotals();
+        }
+
+        function renderCategories() {
+            const container = document.getElementById('categoriesContainer');
+            if (!container) return;
+            container.innerHTML = '';
+
+            PRICING_DATA.categories.forEach((cat, index) => {
+                const catWrapper = document.createElement('div');
+                catWrapper.className = 'border border-slate-200 rounded-2xl bg-slate-50/60 overflow-hidden';
+                catWrapper.id = `cat-card-${cat.id}`;
+
+                const header = document.createElement('div');
+                header.className = 'p-4 sm:p-5 flex items-center justify-between cursor-pointer hover:bg-slate-100/80 transition-colors select-none';
+                header.onclick = () => toggleCategory(cat.id);
+                header.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-blue-100 text-brandBlue flex items-center justify-center text-sm">
+                            <i class="fas ${cat.icon}"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-heading font-bold text-sm sm:text-base text-slate-800">${cat.name}</h4>
+                            <span class="text-xs text-slate-500">${cat.features.length} Modules Available</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span id="badge-cat-${cat.id}" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-600 hidden">0 selected</span>
+                        <i id="icon-cat-${cat.id}" class="fas fa-chevron-down text-slate-400 text-xs transition-transform duration-200"></i>
+                    </div>
+                `;
+
+                const content = document.createElement('div');
+                content.id = `content-cat-${cat.id}`;
+                content.className = 'accordion-content px-4 pb-4 sm:px-5 sm:pb-5 pt-1 space-y-2';
+
+                cat.features.forEach(feat => {
+                    const isSelected = calculatorState.selectedAddons.has(feat.id);
+                    const row = document.createElement('div');
+                    row.id = `row-feat-${feat.id}`;
+                    row.className = `feature-item-row p-3 rounded-xl border border-slate-200 bg-white flex items-center justify-between cursor-pointer ${isSelected ? 'selected' : ''}`;
+                    row.onclick = () => toggleAddon(feat.id, feat.price, feat.name, cat.name);
+
+                    row.innerHTML = `
+                        <div class="flex items-center gap-3 pr-2">
+                            <input type="checkbox" id="check-${feat.id}" class="custom-checkbox w-4 h-4 rounded text-brandBlue pointer-events-none" ${isSelected ? 'checked' : ''}>
+                            <span class="text-xs sm:text-sm font-medium text-slate-800">${feat.name}</span>
+                        </div>
+                        <div class="shrink-0 text-right">
+                            <span class="font-heading font-bold text-xs sm:text-sm text-brandBlue">+${formatINR(feat.price)}</span>
+                        </div>
+                    `;
+                    content.appendChild(row);
+                });
+
+                catWrapper.appendChild(header);
+                catWrapper.appendChild(content);
+                container.appendChild(catWrapper);
+            });
+        }
+
+        function toggleCategory(catId) {
+            const content = document.getElementById(`content-cat-${catId}`);
+            const icon = document.getElementById(`icon-cat-${catId}`);
+            if (content.classList.contains('collapsed')) {
+                content.classList.remove('collapsed');
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                content.classList.add('collapsed');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        function toggleAllAccordions(expand) {
+            PRICING_DATA.categories.forEach(cat => {
+                const content = document.getElementById(`content-cat-${cat.id}`);
+                const icon = document.getElementById(`icon-cat-${cat.id}`);
+                if (content && icon) {
+                    if (expand) {
+                        content.classList.remove('collapsed');
+                        icon.style.transform = 'rotate(180deg)';
+                    } else {
+                        content.classList.add('collapsed');
+                        icon.style.transform = 'rotate(0deg)';
+                    }
+                }
+            });
+        }
+
+        function toggleAddon(id, price, name, category) {
+            const check = document.getElementById(`check-${id}`);
+            const row = document.getElementById(`row-feat-${id}`);
+
+            if (calculatorState.selectedAddons.has(id)) {
+                calculatorState.selectedAddons.delete(id);
+                if (check) check.checked = false;
+                if (row) row.classList.remove('selected');
+            } else {
+                calculatorState.selectedAddons.set(id, { name, price, category });
+                if (check) check.checked = true;
+                if (row) row.classList.add('selected');
+            }
+
+            updateCategoryBadges();
+            updateTotals();
+        }
+
+        function clearAllAddons() {
+            calculatorState.selectedAddons.clear();
+            document.querySelectorAll('.custom-checkbox').forEach(cb => cb.checked = false);
+            document.querySelectorAll('.feature-item-row').forEach(r => r.classList.remove('selected'));
+            updateCategoryBadges();
+            updateTotals();
+        }
+
+        function updateCategoryBadges() {
+            PRICING_DATA.categories.forEach(cat => {
+                let count = 0;
+                cat.features.forEach(f => {
+                    if (calculatorState.selectedAddons.has(f.id)) count++;
+                });
+                const badge = document.getElementById(`badge-cat-${cat.id}`);
+                if (badge) {
+                    if (count > 0) {
+                        badge.textContent = `${count} selected`;
+                        badge.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-100 text-brandBlue';
+                    } else {
+                        badge.className = 'hidden';
+                    }
+                }
+            });
+        }
+
+        function filterFeatures(query) {
+            const q = query.toLowerCase().trim();
+            let matchCount = 0;
+
+            PRICING_DATA.categories.forEach(cat => {
+                let catMatches = 0;
+                cat.features.forEach(feat => {
+                    const row = document.getElementById(`row-feat-${feat.id}`);
+                    if (!row) return;
+                    if (feat.name.toLowerCase().includes(q)) {
+                        row.classList.remove('hidden');
+                        catMatches++;
+                        matchCount++;
+                    } else {
+                        row.classList.add('hidden');
+                    }
+                });
+
+                const catCard = document.getElementById(`cat-card-${cat.id}`);
+                const content = document.getElementById(`content-cat-${cat.id}`);
+                const icon = document.getElementById(`icon-cat-${cat.id}`);
+
+                if (catMatches > 0 || !q) {
+                    if (catCard) catCard.classList.remove('hidden');
+                    if (q && content && icon) {
+                        content.classList.remove('collapsed');
+                        icon.style.transform = 'rotate(180deg)';
+                    }
+                } else {
+                    if (catCard) catCard.classList.add('hidden');
+                }
+            });
+
+            const countSpan = document.getElementById('searchResultCount');
+            if (countSpan) {
+                if (q) {
+                    countSpan.textContent = `${matchCount} found`;
+                    countSpan.classList.remove('hidden');
+                } else {
+                    countSpan.classList.add('hidden');
+                }
+            }
+        }
+
+        function updateTotals() {
+            const plan = PRICING_DATA.plans[calculatorState.planId];
+            const isLifetime = calculatorState.planId === 'lifetime';
+            const isAnnual = calculatorState.billingCycle === 'annual';
+
+            // Summary plan name & badge
+            const sumPlanName = document.getElementById('summaryPlanName');
+            const sumBadgeCycle = document.getElementById('summaryBadgeCycle');
+            const sumPlanMonthly = document.getElementById('summaryPlanMonthly');
+            const sumSetupFee = document.getElementById('summarySetupFee');
+
+            if (sumPlanName) sumPlanName.textContent = plan.name;
+            if (sumBadgeCycle) {
+                if (isLifetime) {
+                    sumBadgeCycle.textContent = 'Lifetime';
+                    sumBadgeCycle.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-purple-50 text-brandPurple border border-purple-100 uppercase';
+                } else if (isAnnual) {
+                    sumBadgeCycle.textContent = 'Annual';
+                    sumBadgeCycle.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100 uppercase';
+                } else {
+                    sumBadgeCycle.textContent = 'Monthly';
+                    sumBadgeCycle.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-brandBlue border border-blue-100 uppercase';
+                }
+            }
+
+            if (sumPlanMonthly) {
+                if (isLifetime) {
+                    sumPlanMonthly.textContent = '₹4,999 One-Time';
+                } else if (isAnnual) {
+                    sumPlanMonthly.textContent = `${formatINR(plan.annual)} /year`;
+                } else {
+                    sumPlanMonthly.textContent = `${formatINR(plan.monthly)} /mo`;
+                }
+            }
+
+            if (sumSetupFee) {
+                sumSetupFee.textContent = formatINR(plan.setupFee);
+            }
+
+            // Populate summary addons list
+            const addonList = document.getElementById('summaryAddonList');
+            const addonCount = document.getElementById('summaryAddonCount');
+            const clearBtn = document.getElementById('clearAddonsBtn');
+
+            let addonsTotal = 0;
+            if (addonCount) addonCount.textContent = calculatorState.selectedAddons.size;
+            if (clearBtn) {
+                clearBtn.style.display = calculatorState.selectedAddons.size > 0 ? 'inline' : 'none';
+            }
+
+            if (addonList) {
+                if (calculatorState.selectedAddons.size === 0) {
+                    addonList.innerHTML = `<div class="text-slate-400 italic py-2 text-center bg-slate-50 rounded-xl">No additional modules selected yet.</div>`;
+                } else {
+                    addonList.innerHTML = '';
+                    calculatorState.selectedAddons.forEach((item, id) => {
+                        addonsTotal += item.price;
+                        const row = document.createElement('div');
+                        row.className = 'flex justify-between items-center bg-slate-50 p-2 rounded-lg text-slate-700';
+                        row.innerHTML = `
+                            <span class="truncate pr-2">${item.name}</span>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <span class="font-semibold text-brandBlue">${formatINR(item.price)}</span>
+                                <button onclick="toggleAddon('${id}', ${item.price}, '${item.name}', '${item.category}')" class="text-slate-400 hover:text-rose-500">
+                                    <i class="fas fa-times text-[10px]"></i>
+                                </button>
+                            </div>
+                        `;
+                        addonList.appendChild(row);
+                    });
+                }
+            }
+
+            // Calculation Breakdown
+            const baseSetup = plan.setupFee;
+            const oneTimeTotal = baseSetup + addonsTotal;
+            let recurringAmount = 0;
+            if (!isLifetime) {
+                recurringAmount = isAnnual ? plan.annual : plan.monthly;
+            }
+
+            const totalProjectValue = oneTimeTotal + recurringAmount;
+
+            document.getElementById('sumSetupFee').textContent = formatINR(baseSetup);
+            document.getElementById('sumAddonsTotal').textContent = formatINR(addonsTotal);
+            document.getElementById('sumOneTimeTotal').textContent = formatINR(oneTimeTotal);
+
+            const rowRecurring = document.getElementById('rowRecurringAmount');
+            const sumRecurringLabel = document.getElementById('sumRecurringLabel');
+            const sumRecurringAmount = document.getElementById('sumRecurringAmount');
+            if (isLifetime) {
+                if (rowRecurring) rowRecurring.style.display = 'none';
+            } else {
+                if (rowRecurring) rowRecurring.style.display = 'flex';
+                if (sumRecurringLabel) sumRecurringLabel.textContent = isAnnual ? 'Annual Subscription:' : 'Monthly Subscription:';
+                if (sumRecurringAmount) sumRecurringAmount.textContent = formatINR(recurringAmount);
+            }
+
+            // Total Project Value & Milestones
+            document.getElementById('sumFirstPayment').textContent = formatINR(totalProjectValue);
+            const periodNote = document.getElementById('sumPeriodNote');
+            if (periodNote) {
+                periodNote.textContent = isLifetime ? 'Lifetime Ownership' : (isAnnual ? "Includes 1st year's sub" : "Includes 1st month's sub");
+            }
+
+            // 50% setup advance rule (if setupFee > 0, 50% of setup fee, otherwise 50% of project to start)
+            let advancePayable = 0;
+            if (baseSetup > 0) {
+                advancePayable = Math.round(baseSetup * 0.5);
+            } else if (isLifetime) {
+                advancePayable = Math.round(baseSetup * 0.5); // 50% of ₹4999
+            } else {
+                advancePayable = Math.round((oneTimeTotal + recurringAmount) * 0.5);
+            }
+
+            const balanceDelivery = Math.max(0, totalProjectValue - advancePayable);
+
+            document.getElementById('sumAdvanceNow').textContent = formatINR(advancePayable);
+            document.getElementById('sumBalanceDelivery').textContent = formatINR(balanceDelivery);
+        }
+
+        // Quotation Modal Handlers
+        function openQuotationModal() {
+            document.getElementById('quotationModal').classList.remove('hidden');
+        }
+
+        function closeQuotationModal() {
+            document.getElementById('quotationModal').classList.add('hidden');
+        }
+
+        function handleQuotationSubmit(e) {
+            e.preventDefault();
+            const clientName = document.getElementById('clientName').value.trim();
+            const clientCompany = document.getElementById('clientCompany').value.trim();
+            const clientEmail = document.getElementById('clientEmail').value.trim();
+            const clientPhone = document.getElementById('clientPhone').value.trim();
+
+            const plan = PRICING_DATA.plans[calculatorState.planId];
+            const isLifetime = calculatorState.planId === 'lifetime';
+            const isAnnual = calculatorState.billingCycle === 'annual';
+            const recurringSubscription = isLifetime ? 0 : (isAnnual ? plan.annual : plan.monthly);
+
+            const selectedItems = [];
+            let addonsTotal = 0;
+            calculatorState.selectedAddons.forEach((item, id) => {
+                addonsTotal += item.price;
+                selectedItems.push({
+                    id: id,
+                    name: item.name,
+                    price: item.price,
+                    category: item.category
+                });
+            });
+
+            const quotationPayload = {
+                serviceType: 'Custom Web Application',
+                refNumber: 'AKSB-' + Math.floor(100000 + Math.random() * 900000),
+                date: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }),
+                client: {
+                    name: clientName,
+                    company: clientCompany || 'N/A',
+                    email: clientEmail,
+                    phone: clientPhone || 'N/A'
+                },
+                plan: {
+                    id: plan.id,
+                    name: plan.name,
+                    billingCycle: isLifetime ? 'Lifetime' : (isAnnual ? 'Annual' : 'Monthly'),
+                    setupFee: plan.setupFee,
+                    recurringAmount: recurringSubscription
+                },
+                addons: selectedItems,
+                totals: {
+                    setupFee: plan.setupFee,
+                    addonsTotal: addonsTotal,
+                    oneTimeTotal: plan.setupFee + addonsTotal,
+                    recurringAmount: recurringSubscription,
+                    firstPaymentTotal: plan.setupFee + addonsTotal + recurringSubscription
+                }
             };
 
-            const observer = new IntersectionObserver((entries, observer) => {
+            // Store in localStorage
+            try {
+                localStorage.setItem('aks_quotation_data', JSON.stringify(quotationPayload));
+            } catch (err) {
+                console.error("Local storage error:", err);
+            }
+
+            const encodedPayload = encodeURIComponent(JSON.stringify(quotationPayload));
+            closeQuotationModal();
+
+            // Open in new tab using local relative path
+            const quoteUrl = `quotation.html?data=${encodedPayload}`;
+            window.open(quoteUrl, '_blank');
+        }
+
+        // Isolated Wheel Scrolling Handler
+        function initIsolatedScroll() {
+            document.querySelectorAll('.isolated-scroll').forEach(el => {
+                el.addEventListener('wheel', function(e) {
+                    const delta = e.deltaY;
+                    el.scrollTop += delta;
+                    e.preventDefault();
+                    e.stopPropagation();
+                }, { passive: false });
+            });
+        }
+
+        // Initialize on DOM load
+        document.addEventListener("DOMContentLoaded", () => {
+            try {
+                renderCategories();
+                setPlan('growth');
+                initIsolatedScroll();
+            } catch (err) {
+                console.error("Initialization error:", err);
+            }
+
+            const observerOptions = { root: null, rootMargin: '0px', threshold: 0.1 };
+            const observer = new IntersectionObserver((entries, obs) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
                         entry.target.classList.add('is-visible');
-                        // Stop observing once it's visible so animation only happens once
-                        observer.unobserve(entry.target); 
+                        obs.unobserve(entry.target);
                     }
                 });
             }, observerOptions);
 
             const animatedElements = document.querySelectorAll('.animate-on-scroll');
             animatedElements.forEach(el => observer.observe(el));
+
+            setTimeout(() => {
+                animatedElements.forEach(el => el.classList.add('is-visible'));
+            }, 400);
+
+            // Check if page opened with #calculator
+            if (window.location.hash === '#calculator') {
+                setTimeout(() => {
+                    const calcSection = document.getElementById('calculator');
+                    if (calcSection) {
+                        calcSection.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }, 400);
+            }
         });
     </script>
 </body>

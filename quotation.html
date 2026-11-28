@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKSBytes - Official Quotation</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            background-color: #f1f5f9;
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+            margin: 0;
+            padding: 0;
+        }
+
+        .font-heading {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Printable Paper Layout - Strictly 1 Page */
+        .quotation-paper {
+            width: 100%;
+            max-width: 820px;
+            margin: 1.5rem auto;
+            background: #ffffff;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            box-sizing: border-box;
+        }
+
+        /* Print Media Styles: Zero margins to suppress browser headers/footers (eliminates URL!) and force 1 Page */
+        @media print {
+            .watermark-container { display: flex !important; opacity: 0.12 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            @page {
+                size: A4 portrait;
+                margin: 0mm !important; /* Disables browser URL header & footer */
+            }
+
+            html, body {
+                width: 210mm !important;
+                height: 297mm !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                background: #ffffff !important;
+                overflow: hidden !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            .quotation-paper {
+                margin: 0 !important;
+                width: 100% !important;
+                max-width: 210mm !important;
+                height: 100% !important;
+                max-height: 297mm !important;
+                border: none !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                padding: 6mm 10mm 4mm 10mm !important;
+                box-sizing: border-box !important;
+                page-break-inside: avoid !important;
+                page-break-after: avoid !important;
+                page-break-before: avoid !important;
+                overflow: hidden !important;
+            }
+        }
+    </style>
+</head>
+<body class="p-2 sm:p-4 antialiased selection:bg-blue-600 selection:text-white">
+
+    <!-- Top Action Bar (Screen Only) -->
+    <div class="max-w-[820px] mx-auto mb-3 flex flex-wrap items-center justify-between gap-2 no-print bg-white px-4 py-2.5 rounded-xl shadow-sm border border-slate-200">
+        <div class="flex items-center gap-2">
+            <button onclick="handleBackToCalculator()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition-colors">
+                <i class="fas fa-arrow-left text-[11px]"></i> Back to Calculator
+            </button>
+            <span class="text-slate-300">|</span>
+            <span class="text-[11px] text-slate-500 font-medium hidden sm:inline-block">Single-Page Official Document</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <button onclick="window.print()" class="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold px-3 py-1.5 rounded-lg shadow transition-all">
+                <i class="fas fa-print text-[11px]"></i> Print Quotation
+            </button>
+            <button onclick="saveAsPDF()" class="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg shadow transition-all">
+                <i class="fas fa-file-pdf text-[11px]"></i> Save as PDF
+            </button>
+        </div>
+    </div>
+
+    <!-- Quotation Document Paper (Compact 1-Page Layout) -->
+    <main class="quotation-paper relative overflow-hidden">
+                        <!-- Full-Page Bold Official Watermark Logo for Print & Screen -->
+        <div class="watermark-container absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0 overflow-hidden">
+            <img src="../img/AKSByte_Logo.png" alt="AKSBytes Watermark" class="w-[540px] max-w-[85%] opacity-[0.11] grayscale object-contain transform -rotate-12" onerror="this.src='https://placehold.co/400x120/2563eb/ffffff?text=AKSBytes'">
+        </div>
+
+
+        <!-- Top Accent Bar -->
+        <div class="h-1.5 bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600"></div>
+
+        <div class="p-5 sm:p-7">
+
+            <!-- Document Header -->
+            <div class="flex justify-between items-center pb-3 border-b border-slate-200">
+                <div class="flex items-center gap-2.5">
+                    <img src="img/AKSByte_Logo.png" alt="AKSBytes Logo" class="h-9 w-auto object-contain" onerror="this.src='https://placehold.co/100x36/2563eb/ffffff?text=AKSBytes'">
+                    <h1 class="font-heading font-black text-xl text-slate-900 tracking-tight">AKSBytes</h1>
+                </div>
+
+                <div class="text-right">
+                    <div class="inline-block bg-blue-50 text-blue-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider border border-blue-100">
+                        QUOTATION / ESTIMATE
+                    </div>
+                    <div class="text-[11px] text-slate-600 font-medium mt-0.5">
+                        Ref: <strong class="text-slate-800 font-heading font-bold" id="qRefNumber">AKSB-2026-000000</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Client & Issuer Details Grid (Compact) -->
+            <div class="grid grid-cols-2 gap-4 py-2.5 border-b border-slate-200 text-[11px] leading-tight">
+                <!-- Billed To -->
+                <div>
+                    <span class="text-slate-400 font-bold uppercase tracking-wider text-[9px] block mb-1">Prepared For:</span>
+                    <div class="font-heading font-bold text-slate-900 text-xs" id="qClientName">Valued Client</div>
+                    <div class="text-slate-600" id="qClientCompany">N/A</div>
+                    <div class="text-slate-500 mt-0.5">
+                        <span id="qClientEmail">client@example.com</span>
+                        <span class="mx-1 text-slate-300">|</span>
+                        <span id="qClientPhone">N/A</span>
+                    </div>
+                </div>
+
+                <!-- Issuer Meta -->
+                <div class="text-right">
+                    <span class="text-slate-400 font-bold uppercase tracking-wider text-[9px] block mb-1">Issued By:</span>
+                    <div class="font-heading font-bold text-slate-900 text-xs">AKSBytes</div>
+                    <div class="text-slate-600">Aaryankumar Singh | aksbytes909@gmail.com</div>
+                    <div class="text-slate-500 mt-0.5">
+                        <span>Phone: +91 7208103454</span>
+                        <span class="mx-1 text-slate-300">|</span>
+                        <span>Date: <strong class="text-slate-700" id="qDate">28 Nov 2026</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service & Scope Bar -->
+            <div class="my-2 px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 flex justify-between items-center text-xs">
+                <div class="flex items-center gap-1.5 truncate">
+                    <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Service:</span>
+                    <span class="font-heading font-bold text-slate-900 text-xs truncate" id="qServiceName">Web Development & Custom Solutions</span>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <span class="text-[11px] font-semibold text-slate-700 bg-white px-2 py-0.5 rounded border border-slate-200" id="qPlanName">Standard Management Plan</span>
+                    <span class="text-[10px] font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded uppercase" id="qBillingCycle">Monthly</span>
+                </div>
+            </div>
+
+            <!-- Itemized Pricing Table (Compact) -->
+            <div class="overflow-x-auto my-2">
+                <table class="w-full text-left text-[11px] border-collapse">
+                    <thead>
+                        <tr class="border-b border-slate-200 text-slate-500 uppercase tracking-wider text-[9px]">
+                            <th class="py-1 px-1.5 font-bold w-6">#</th>
+                            <th class="py-1 px-2 font-bold">Item Description</th>
+                            <th class="py-1 px-2 font-bold">Category</th>
+                            <th class="py-1 px-2 font-bold">Type</th>
+                            <th class="py-1 px-2 font-bold text-right">Amount (INR)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="qTableBody" class="divide-y divide-slate-100 text-slate-700">
+                        <!-- Populated dynamically via JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Payment Schedule & Totals Grid (Compact) -->
+            <div class="my-2.5 pt-2 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-12 gap-3 items-start">
+                
+                <!-- Left: Payment Conditions & Milestone Schedule (7 Cols) -->
+                <div class="sm:col-span-7 bg-slate-50 p-3 rounded-xl border border-slate-200/90 text-[10px] leading-relaxed">
+                    <div class="font-heading font-bold text-slate-800 text-[11px] uppercase tracking-wider mb-1.5 flex items-center justify-between">
+                        <span>Payment Terms & Milestone Schedule</span>
+                        <span class="text-rose-600 bg-rose-50 px-2 py-0.5 rounded text-[9px] border border-rose-200 font-bold">Non-Refundable</span>
+                    </div>
+
+                    <div class="space-y-1 text-slate-700">
+                        <div class="flex items-start gap-1.5 bg-blue-50/70 p-1.5 rounded-lg border border-blue-100">
+                            <i class="fas fa-check-circle text-blue-600 mt-0.5 text-[10px]"></i>
+                            <div>
+                                <strong class="text-slate-900">1. Initial Advance Payable Now:</strong>
+                                <span> 50% of Core Setup Fee (<span class="font-bold text-blue-700" id="condAdvanceAmount">₹1,499</span>) is required upfront to start project architecture & development.</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-1.5 bg-slate-100/80 p-1.5 rounded-lg border border-slate-200">
+                            <i class="fas fa-clock text-slate-600 mt-0.5 text-[10px]"></i>
+                            <div>
+                                <strong class="text-slate-900">2. Balance Payable on Delivery:</strong>
+                                <span> Remaining 50% Setup Fee + all Add-on Features + 1st period subscription (<span class="font-bold text-slate-900" id="condBalanceAmount">₹2,099</span>) is payable after completion upon final delivery.</span>
+                            </div>
+                        </div>
+
+                        <div class="text-[9.5px] text-slate-500 pt-0.5">
+                            • <strong>Non-Refundable Policy:</strong> All advance payments and milestone amounts are strictly non-refundable once development has commenced.<br>
+                            • <strong>Subsequent Renewals:</strong> Future renewals strictly follow the recurring subscription amount (<span class="font-semibold text-slate-700" id="qRenewalNote">₹599/month</span>).
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Totals Card (5 Cols) -->
+                <div class="sm:col-span-5 bg-slate-50 p-3 rounded-xl border border-slate-200 text-[11px] space-y-1.5">
+                    <div class="flex justify-between text-slate-600">
+                        <span>Core Setup Fee:</span>
+                        <span class="font-semibold text-slate-800" id="tSetupFee">₹2,999</span>
+                    </div>
+                    <div class="flex justify-between text-slate-600">
+                        <span>Add-on Features Total:</span>
+                        <span class="font-semibold text-slate-800" id="tAddonsTotal">₹0</span>
+                    </div>
+                    <div class="flex justify-between text-slate-700 font-medium pt-1 border-t border-dashed border-slate-200">
+                        <span>Total One-Time Charges:</span>
+                        <span class="font-bold text-blue-700" id="tOneTimeTotal">₹2,999</span>
+                    </div>
+                    <div class="flex justify-between text-slate-600">
+                        <span id="tRecurringLabel">Subscription Fee:</span>
+                        <span class="font-semibold text-slate-800" id="tRecurring">₹599</span>
+                    </div>
+
+                    <!-- First Cycle Total -->
+                    <div class="pt-1.5 border-t border-slate-200 flex justify-between items-baseline">
+                        <span class="text-[10px] uppercase font-bold text-slate-500">Total Project Value:</span>
+                        <span class="font-heading font-black text-sm text-slate-900" id="tFirstPayment">₹3,598</span>
+                    </div>
+
+                    <!-- Highlighted Advance Box -->
+                    <div class="bg-blue-600 text-white p-2 rounded-lg text-center mt-1">
+                        <div class="text-[9px] font-bold uppercase tracking-wider text-blue-100">Advance Due To Start (50% Setup)</div>
+                        <div class="font-heading font-extrabold text-base text-white leading-tight" id="tAdvanceHighlight">₹1,499</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Signatures Section (Compact) -->
+            <div class="pt-3 mt-2 border-t border-slate-200 grid grid-cols-2 gap-4 text-[10px] text-slate-600">
+                <div>
+                    <div class="h-6 border-b border-slate-300 w-36 mb-1"></div>
+                    <div class="font-bold text-slate-800">Authorized Signatory</div>
+                    <div class="text-[9px] text-slate-500">AKSBytes</div>
+                </div>
+
+                <div class="text-right flex flex-col items-end">
+                    <div class="h-6 border-b border-slate-300 w-36 mb-1"></div>
+                    <div class="font-bold text-slate-800">Client Acceptance</div>
+                    <div class="text-[9px] text-slate-500">Date & Signature</div>
+                </div>
+            </div>
+
+            <!-- Footer Notice -->
+            <div class="mt-2 text-center text-[9px] text-slate-400 border-t border-slate-100 pt-1.5">
+                Thank you for choosing AKSBytes. Computer-generated quotation valid for 30 days from issue.
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Script to Load & Populate Quotation Data -->
+    <script>
+        function formatINR(number) {
+            return new Intl.NumberFormat('en-IN', {
+                style: 'currency',
+                currency: 'INR',
+                maximumFractionDigits: 0
+            }).format(number);
+        }
+
+        function loadQuotation() {
+            let data = null;
+
+            // 1. Try URL parameters first
+            const params = new URLSearchParams(window.location.search);
+            const encodedData = params.get('data');
+            if (encodedData) {
+                try {
+                    data = JSON.parse(decodeURIComponent(encodedData));
+                } catch (e) {
+                    console.error("Error parsing URL data:", e);
+                }
+            }
+
+            // 2. Fallback to localStorage
+            if (!data) {
+                try {
+                    const localData = localStorage.getItem('aks_quotation_data');
+                    if (localData) {
+                        data = JSON.parse(localData);
+                    }
+                } catch (e) {
+                    console.error("Error reading localStorage:", e);
+                }
+            }
+
+            // Clean address bar so URL doesn't contain long data string or print in headers
+            if (window.history && window.history.replaceState) {
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+            document.title = "AKSBytes_Quotation";
+
+            // 3. Fallback to Default Demo Data if opened directly
+            if (!data) {
+                data = {
+                    serviceType: 'Web Development & Custom Solutions',
+                    refNumber: 'AKSB-2026-DEMO',
+                    date: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }),
+                    client: {
+                        name: 'Valued Client',
+                        company: 'Sample Business',
+                        email: 'contact@client.com',
+                        phone: '+91 98765 43210'
+                    },
+                    plan: {
+                        id: 'standard',
+                        name: 'Standard Management Plan',
+                        billingCycle: 'Monthly',
+                        setupFee: 2999,
+                        recurringAmount: 599
+                    },
+                    addons: [
+                        { name: 'Role-based permissions', category: 'Authentication & User Management', price: 499 },
+                        { name: 'Excel export', category: 'Dashboard & Data Management', price: 249 }
+                    ],
+                    totals: {
+                        setupFee: 2999,
+                        addonsTotal: 748,
+                        oneTimeTotal: 3747,
+                        recurringAmount: 599,
+                        firstPaymentTotal: 4346
+                    }
+                };
+            }
+
+            populateQuotationDOM(data);
+        }
+
+        function populateQuotationDOM(data) {
+            // Document Meta
+            document.getElementById('qRefNumber').textContent = data.refNumber || 'AKSB-2026-000000';
+            document.getElementById('qDate').textContent = data.date || new Date().toLocaleDateString('en-GB');
+            
+            // Client
+            document.getElementById('qClientName').textContent = data.client.name || 'Valued Client';
+            document.getElementById('qClientCompany').textContent = (data.client.company && data.client.company !== 'N/A') ? data.client.company : '';
+            document.getElementById('qClientEmail').textContent = data.client.email || 'N/A';
+            document.getElementById('qClientPhone').textContent = (data.client.phone && data.client.phone !== 'N/A') ? data.client.phone : 'Not Provided';
+
+            // Service Scope
+            document.getElementById('qServiceName').textContent = data.serviceType || 'Web Development & Custom Solutions';
+            document.getElementById('qPlanName').textContent = data.plan.name || 'Custom Plan';
+            document.getElementById('qBillingCycle').textContent = data.plan.billingCycle || 'Monthly';
+
+            // Table Rows
+            const tbody = document.getElementById('qTableBody');
+            tbody.innerHTML = '';
+
+            let rowIndex = 1;
+
+            // Row 1: Core Setup Fee
+            const setupRow = document.createElement('tr');
+            setupRow.className = 'hover:bg-slate-50 transition-colors';
+            setupRow.innerHTML = `
+                <td class="py-1 px-1.5 font-medium text-slate-400">${rowIndex++}</td>
+                <td class="py-1 px-2">
+                    <div class="font-bold text-slate-800">${data.plan.name} - Core Setup</div>
+                    <div class="text-[9px] text-slate-400">Software installation, architecture & deployment</div>
+                </td>
+                <td class="py-1 px-2 text-slate-500">Core Setup</td>
+                <td class="py-1 px-2"><span class="px-1.5 py-0.2 rounded bg-blue-50 text-blue-700 text-[9px] font-bold uppercase">One-Time</span></td>
+                <td class="py-1 px-2 text-right font-bold text-slate-800">${formatINR(data.plan.setupFee)}</td>
+            `;
+            tbody.appendChild(setupRow);
+
+            // Addon Rows
+            if (data.addons && data.addons.length > 0) {
+                data.addons.forEach(item => {
+                    const row = document.createElement('tr');
+                    row.className = 'hover:bg-slate-50 transition-colors';
+                    row.innerHTML = `
+                        <td class="py-1 px-1.5 font-medium text-slate-400">${rowIndex++}</td>
+                        <td class="py-1 px-2">
+                            <div class="font-semibold text-slate-800">${item.name}</div>
+                        </td>
+                        <td class="py-1 px-2 text-slate-500">${item.category || 'Add-on'}</td>
+                        <td class="py-1 px-2"><span class="px-1.5 py-0.2 rounded bg-slate-100 text-slate-700 text-[9px] font-bold uppercase">One-Time</span></td>
+                        <td class="py-1 px-2 text-right font-semibold text-slate-700">${formatINR(item.price)}</td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            }
+
+            // Recurring Subscription Row in Table
+            const isAnnual = (data.plan.billingCycle || '').toLowerCase() === 'annual';
+            const isLifetime = (data.plan.billingCycle || '').toLowerCase() === 'lifetime' || Number(data.plan.recurringAmount) === 0;
+            const subRow = document.createElement('tr');
+            subRow.className = 'bg-slate-50/80 font-medium';
+            if (isLifetime) {
+                subRow.innerHTML = `
+                    <td class="py-1 px-1.5 font-medium text-slate-400">${rowIndex++}</td>
+                    <td class="py-1 px-2">
+                        <div class="font-bold text-slate-800">${data.plan.name} - Lifetime Access</div>
+                        <div class="text-[9px] text-slate-400">One-time software license, no recurring subscription fee</div>
+                    </td>
+                    <td class="py-1 px-2 text-slate-500">License</td>
+                    <td class="py-1 px-2"><span class="px-1.5 py-0.2 rounded bg-purple-50 text-purple-700 text-[9px] font-bold uppercase">Lifetime</span></td>
+                    <td class="py-1 px-2 text-right font-bold text-slate-800">₹0</td>
+                `;
+            } else {
+                subRow.innerHTML = `
+                    <td class="py-1 px-1.5 font-medium text-slate-400">${rowIndex++}</td>
+                    <td class="py-1 px-2">
+                        <div class="font-bold text-slate-800">${data.plan.name} - ${isAnnual ? 'Annual' : 'Monthly'} Subscription</div>
+                        <div class="text-[9px] text-slate-400">Software access, hosting, bug fixes & support SLA</div>
+                    </td>
+                    <td class="py-1 px-2 text-slate-500">Subscription</td>
+                    <td class="py-1 px-2"><span class="px-1.5 py-0.2 rounded bg-emerald-50 text-emerald-700 text-[9px] font-bold uppercase">${isAnnual ? 'Annual' : 'Monthly'}</span></td>
+                    <td class="py-1 px-2 text-right font-bold text-slate-800">${formatINR(data.plan.recurringAmount)}</td>
+                `;
+            }
+            tbody.appendChild(subRow);
+
+            // Milestone Calculations
+            const setupFee = Number(data.totals.setupFee || 0);
+            const addonsTotal = Number(data.totals.addonsTotal || 0);
+            const recurringAmount = Number(data.totals.recurringAmount || 0);
+            const firstPaymentTotal = Number(data.totals.firstPaymentTotal || (setupFee + addonsTotal + recurringAmount));
+
+            let advanceAmount = 0;
+            let balanceAmount = 0;
+            if (setupFee > 0) {
+                advanceAmount = Math.round(setupFee * 0.5); // 50% of Core Setup Fee
+                balanceAmount = (setupFee - advanceAmount) + addonsTotal + recurringAmount;
+            } else {
+                advanceAmount = Math.round(firstPaymentTotal * 0.5);
+                balanceAmount = firstPaymentTotal - advanceAmount;
+            }
+
+            // Totals Card
+            document.getElementById('tSetupFee').textContent = formatINR(setupFee);
+            document.getElementById('tAddonsTotal').textContent = formatINR(addonsTotal);
+            document.getElementById('tOneTimeTotal').textContent = formatINR(data.totals.oneTimeTotal);
+            
+            document.getElementById('tRecurringLabel').textContent = isLifetime ? 'Subscription Fee:' : (isAnnual ? 'Annual Subscription:' : 'Monthly Subscription:');
+            document.getElementById('tRecurring').textContent = isLifetime ? '₹0 (Lifetime)' : `${formatINR(recurringAmount)} / ${isAnnual ? 'yr' : 'mo'}`;
+            document.getElementById('tFirstPayment').textContent = formatINR(firstPaymentTotal);
+
+            // Milestone display
+            document.getElementById('tAdvanceHighlight').textContent = formatINR(advanceAmount);
+            document.getElementById('condAdvanceAmount').textContent = formatINR(advanceAmount);
+            document.getElementById('condBalanceAmount').textContent = formatINR(balanceAmount);
+
+            document.getElementById('qRenewalNote').textContent = isLifetime ? 'None (Lifetime Ownership)' : `${formatINR(recurringAmount)} / ${isAnnual ? 'year' : 'month'}`;
+        }
+
+        function handleBackToCalculator() {
+            if (window.opener && !window.opener.closed) {
+                window.close();
+            } else {
+                history.back();
+            }
+        }
+
+        function saveAsPDF() {
+            window.print();
+        }
+
+        document.addEventListener("DOMContentLoaded", loadQuotation);
+    </script>
+</body>
+</html>
