@@ -42,9 +42,59 @@
             box-sizing: border-box;
         }
 
+                /* Full-Page Bold Official Watermark Logo for Print & Screen */
+        .watermark-container {
+            position: absolute;
+            inset: 0;
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            user-select: none;
+            z-index: 0;
+            overflow: hidden;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+            color-adjust: exact !important;
+        }
+
+        .watermark-img {
+            width: 650px;
+            max-width: 90%;
+            height: auto;
+            object-fit: contain;
+            transform: rotate(-16deg);
+            opacity: 0.15;
+            filter: contrast(125%) grayscale(15%);
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+            color-adjust: exact !important;
+        }
+
         /* Print Media Styles: Zero margins to suppress browser headers/footers (eliminates URL!) and force 1 Page */
         @media print {
-            .watermark-container { display: flex !important; opacity: 0.12 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            .watermark-container {
+                display: flex !important;
+                position: absolute !important;
+                inset: 0 !important;
+                width: 100% !important;
+                height: 100% !important;
+                z-index: 0 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                color-adjust: exact !important;
+            }
+
+            .watermark-img {
+                display: block !important;
+                width: 660px !important;
+                max-width: 92% !important;
+                opacity: 0.17 !important; /* Bold, prominent and large on PDF download */
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                color-adjust: exact !important;
+            }
+
             @page {
                 size: A4 portrait;
                 margin: 0mm !important; /* Disables browser URL header & footer */
@@ -59,6 +109,7 @@
                 overflow: hidden !important;
                 -webkit-print-color-adjust: exact !important;
                 print-color-adjust: exact !important;
+                color-adjust: exact !important;
             }
 
             .no-print {
@@ -71,10 +122,11 @@
                 max-width: 210mm !important;
                 height: 100% !important;
                 max-height: 297mm !important;
+                position: relative !important;
                 border: none !important;
                 box-shadow: none !important;
                 border-radius: 0 !important;
-                padding: 6mm 10mm 4mm 10mm !important;
+                padding: 5mm 10mm 4mm 10mm !important;
                 box-sizing: border-box !important;
                 page-break-inside: avoid !important;
                 page-break-after: avoid !important;
@@ -108,10 +160,14 @@
 
     <!-- Quotation Document Paper (Compact 1-Page Layout) -->
     <main class="quotation-paper relative overflow-hidden">
-                        <!-- Full-Page Bold Official Watermark Logo for Print & Screen -->
-        <div class="watermark-container absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0 overflow-hidden">
-            <img src="../img/AKSByte_Logo.png" alt="AKSBytes Watermark" class="w-[540px] max-w-[85%] opacity-[0.11] grayscale object-contain transform -rotate-12" onerror="this.src='https://placehold.co/400x120/2563eb/ffffff?text=AKSBytes'">
+                                        <!-- Full-Page Bold Official Watermark Logo for Print & Screen -->
+        <div class="watermark-container">
+            <img src="../img/AKSByte_Logo.png" onerror="this.onerror=null; this.src='img/AKSByte_Logo.png';" alt="AKSBytes Watermark" class="watermark-img">
         </div>
+
+
+
+
 
 
         <!-- Top Accent Bar -->
@@ -127,8 +183,8 @@
                 </div>
 
                 <div class="text-right">
-                    <div class="inline-block bg-blue-50 text-blue-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider border border-blue-100">
-                        QUOTATION / ESTIMATE
+                    <div class="inline-flex items-center gap-1 bg-indigo-50 text-indigo-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider border border-indigo-200/90 shadow-2xs">
+                        <i class="fas fa-file-invoice text-[9px]"></i> ESTIMATE & SELECTION RECEIPT
                     </div>
                     <div class="text-[11px] text-slate-600 font-medium mt-0.5">
                         Ref: <strong class="text-slate-800 font-heading font-bold" id="qRefNumber">AKSB-2026-000000</strong>
@@ -261,6 +317,25 @@
 
             </div>
 
+                        <!-- Official Document Type Notice & Receipt Disclaimer Box -->
+            <div class="my-2 p-2 rounded-xl bg-gradient-to-r from-amber-50/95 via-orange-50/70 to-amber-50/95 border border-amber-200 shadow-2xs">
+                <div class="flex items-start gap-2">
+                    <div class="w-5 h-5 rounded-md bg-amber-500 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
+                        <i class="fas fa-receipt text-[10px]"></i>
+                    </div>
+                    <div class="text-[9.5px] leading-tight text-slate-700">
+                        <div class="font-heading font-bold text-amber-950 uppercase tracking-wide text-[9px] mb-0.5 flex items-center gap-1.5">
+                            <span>Official Selection Receipt & Estimate Notice</span>
+                            <span class="bg-amber-200/80 text-amber-900 font-extrabold px-1.5 py-0.2 rounded text-[8px]">Not Final Bill</span>
+                        </div>
+                        <p class="text-slate-700">
+                            This document serves exclusively as an official <strong>Plan Selection & Cost Estimate Receipt</strong> confirming the chosen software modules, add-ons, and milestone payment schedule. <strong>This is NOT the final bill.</strong>
+                            The actual final bill will be generated and issued upon successful completion and final delivery of the software after <strong>100% full payment settlement</strong>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
             <!-- Signatures Section (Compact) -->
             <div class="pt-3 mt-2 border-t border-slate-200 grid grid-cols-2 gap-4 text-[10px] text-slate-600">
                 <div>
@@ -277,8 +352,8 @@
             </div>
 
             <!-- Footer Notice -->
-            <div class="mt-2 text-center text-[9px] text-slate-400 border-t border-slate-100 pt-1.5">
-                Thank you for choosing AKSBytes. Computer-generated quotation valid for 30 days from issue.
+            <div class="mt-1.5 text-center text-[8.5px] text-slate-400 border-t border-slate-100 pt-1">
+                Thank you for choosing AKSBytes. Computer-generated plan selection receipt & cost quotation. Official final bill is issued upon 100% full payment settlement.
             </div>
 
         </div>
@@ -490,7 +565,12 @@
         }
 
         function saveAsPDF() {
+            const refElem = document.getElementById('qRefNumber');
+            const ref = refElem ? refElem.textContent.trim() : 'Bill';
+            const originalTitle = document.title;
+            document.title = `AKSBytes_Selection_Receipt_${ref}`;
             window.print();
+            setTimeout(() => { document.title = originalTitle; }, 1000);
         }
 
         document.addEventListener("DOMContentLoaded", loadQuotation);

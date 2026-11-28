@@ -72,11 +72,11 @@
             z-index: 10;
         }
 
-        /* Hero Immediate Animation */
+        /* Hero Immediate High-Visibility Styling */
         @keyframes heroFadeIn {
             from {
-                opacity: 0;
-                transform: translateY(20px);
+                opacity: 0.9;
+                transform: translateY(8px);
             }
             to {
                 opacity: 1;
@@ -84,7 +84,8 @@
             }
         }
         .hero-fade-in {
-            animation: heroFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 1 !important;
+            animation: heroFadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
         
@@ -113,11 +114,12 @@
             background: #94a3b8;
         }
     
-        /* Scroll Animations */
+        /* Scroll Animations - Safe & Smooth */
         .animate-on-scroll {
             opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateY(20px);
+            transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+            will-change: opacity, transform;
         }
 
         .animate-on-scroll.is-visible {
@@ -221,7 +223,7 @@
     </nav>
 
     <!-- Header Section -->
-    <header class="hero-pattern pt-16 pb-40 px-6 text-center overflow-hidden">
+    <header class="hero-pattern pt-12 sm:pt-16 pb-28 sm:pb-32 px-4 sm:px-6 text-center overflow-hidden">
         <div class="relative-z max-w-4xl mx-auto hero-fade-in">
             <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-400/20 text-blue-400 text-xs md:text-sm font-semibold mb-4">
                 <i class="fas fa-layer-group"></i> Transparent & Flexible Pricing
@@ -246,7 +248,7 @@
     </header>
 
     <!-- Section 1: Standard Subscription Plans -->
-    <section id="plans" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-28 relative z-20 pb-20">
+    <section id="plans" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-16 sm:-mt-20 relative z-20 pb-20">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
             <!-- 1. Basic Management Plan -->
             <div class="pricing-card animate-on-scroll delay-100 bg-white rounded-3xl p-8 shadow-xl border border-slate-100 flex flex-col justify-between h-full">
@@ -902,7 +904,7 @@
                         { id: 'dash_pdf_export', name: 'PDF export', price: 499, desc: 'Printable branded PDF document generation and download' },
                         { id: 'dash_print', name: 'Print functionality', price: 299, desc: 'Clean browser print stylesheet formatted for A4 reports' },
                         { id: 'dash_custom_fields', name: 'Custom data fields', price: 499, desc: 'Additional custom input attributes and dynamic field storage' },
-                        { id: 'dash_validation', name: 'Data validation rules', price: 399, desc: 'Strict field validation: phone, GST, email and formats' },
+                        { id: 'dash_validation', name: 'Data validation rules', price: 399, desc: 'Strict field validation: phone, email and custom formats' },
                         { id: 'dash_duplicate_detect', name: 'Duplicate record detection', price: 499, desc: 'Automated warnings on duplicate records or mobile numbers' },
                         { id: 'dash_trash_restore', name: 'Trash / Restore records', price: 499, desc: 'Soft delete safety recycle bin with restore capability' }
                     ]
@@ -942,8 +944,8 @@
                         { id: 'mod_product', name: 'Product Management', price: 799, desc: 'Product catalog, pricing tiers, descriptions, and category tags' },
                         { id: 'mod_supplier', name: 'Supplier Management', price: 799, desc: 'Vendor directory, purchase history, payment dues, and ledger records' },
                         { id: 'mod_order', name: 'Order Management', price: 999, desc: 'Order dispatching, status tracking, customer notifications, and packing' },
-                        { id: 'mod_billing', name: 'Billing Management', price: 1499, desc: 'Point-of-Sale (POS) counter billing, discounts, tax & totals calculation' },
-                        { id: 'mod_invoice', name: 'Invoice Generation', price: 799, desc: 'GST-compliant professional invoice generation with print/share' },
+                        { id: 'mod_billing', name: 'Billing Management', price: 1499, desc: 'Point-of-Sale (POS) counter billing, discounts & totals calculation' },
+                        { id: 'mod_invoice', name: 'Invoice Generation', price: 799, desc: 'Professional billing invoice generation with print/share' },
                         { id: 'mod_expense', name: 'Expense Management', price: 999, desc: 'Petty cash, categorized operational spending, and receipts upload' },
                         { id: 'mod_payment', name: 'Payment Tracking', price: 799, desc: 'Partial payment receipts, due reminders, and accounts receivable' },
                         { id: 'mod_appointment', name: 'Appointment Management', price: 999, desc: 'Slot booking, doctor/consultant schedules, and customer reminders' },
@@ -1458,6 +1460,8 @@
                     });
                 }, observerOptions);
                 animElements.forEach(el => observer.observe(el));
+            // Immediate initial trigger for elements already in viewport
+            setTimeout(() => { animElements.forEach(el => { if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('is-visible'); }); }, 50);
             } else {
                 animElements.forEach(el => el.classList.add('is-visible'));
             }

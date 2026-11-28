@@ -26,6 +26,10 @@
     <!-- PERFORMANCE HACK: Defer script loading so it doesn't block HTML parsing -->
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script>
 
+    <!-- Lenis Smooth Scrolling Engine -->
+    <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css">
+    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
     <script>
         tailwind.config = {
             theme: {
@@ -105,36 +109,64 @@
 
         /* Modern Bento Card Hover */
         .bento-card {
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            /* PERFORMANCE HACK: Use GPU for smooth hover animations */
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
             will-change: transform;
             backface-visibility: hidden;
+            transform: translateZ(0);
         }
 
         .bento-card:hover {
-            transform: translateY(-5px) scale(1.01);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
+            transform: translateY(-6px) scale(1.008);
+            box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.07);
         }
 
         /* Glass Navbar */
         .glass-nav {
-            background: rgba(255, 255, 255, 0.7);
+            background: rgba(255, 255, 255, 0.75);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border-bottom: 1px solid rgba(255, 255, 255, 0.5);
-            /* PERFORMANCE HACK: Hardware acceleration for fixed navbar */
             transform: translateZ(0);
         }
 
-        /* PERFORMANCE HACK: CSS content-visibility helps rendering long pages faster */
-        section {
-            content-visibility: auto;
-            contain-intrinsic-size: 1000px;
+        /* Lenis Smooth Scroll Configuration */
+        html.lenis, html.lenis body {
+            height: auto;
+        }
+        .lenis.lenis-smooth {
+            scroll-behavior: auto !important;
+        }
+        .lenis.lenis-smooth [data-lenis-prevent] {
+            overscroll-behavior: contain;
+        }
+        .lenis.lenis-stopped {
+            overflow: hidden;
         }
 
-        #home {
-            content-visibility: visible;
-            /* Hero section hamesha visible rehna chahiye */
+        /* Smooth Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f8fafc;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* FAQ Smooth Transitions */
+        .faq-answer {
+            transition: max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+        }
+        .faq-item {
+            transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+        }
+        .faq-item:hover {
+            transform: translateY(-1px);
         }
     </style>
 </head>
@@ -299,7 +331,7 @@
     </section>
 
     <!-- Services (Bento Grid) Section -->
-    <section id="services" class="py-24 relative z-10">
+    <section id="services" class="py-16 sm:py-20 relative z-10">
         <div class="max-w-7xl mx-auto px-6 lg:px-8">
             <div class="mb-16" data-aos="fade-up">
                 <h2 class="font-heading text-4xl md:text-5xl font-black text-brand-dark mb-4">Our <span
@@ -396,7 +428,7 @@
 
     <!-- Work/Portfolio Section -->
     <section id="work"
-        class="py-24 relative bg-brand-dark text-white rounded-[3rem] mx-4 lg:mx-8 my-10 overflow-hidden">
+        class="py-16 sm:py-20 relative bg-brand-dark text-white rounded-[3rem] mx-4 lg:mx-8 my-6 sm:my-8 overflow-hidden">
         <!-- Background subtle glow -->
         <div
             class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-indigo-600/20 rounded-full blur-[120px] pointer-events-none">
@@ -519,7 +551,7 @@
     </section>
 
     <!-- Process Section (Modern Cards) -->
-    <section id="process" class="py-16 sm:py-24 relative z-10">
+    <section id="process" class="py-14 sm:py-18 relative z-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-10 sm:mb-16" data-aos="fade-up">
                 <h2 class="font-heading text-3xl sm:text-4xl md:text-5xl font-black text-brand-dark mb-3 sm:mb-4">How We
@@ -608,7 +640,7 @@
     </section>
 
     <!-- FAQ Section -->
-    <section id="faq" class="py-20 sm:py-28 relative z-10 bg-slate-50 border-t border-slate-200/60">
+    <section id="faq" class="py-16 sm:py-20 relative z-10 bg-slate-50 border-t border-slate-200/60">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-12 sm:mb-16" data-aos="fade-up">
                 <span
@@ -1052,7 +1084,7 @@
     </section>
 
     <!-- Minimalist Contact Section (Direct Consultation Channels) -->
-    <section id="contact" class="py-16 sm:py-24 relative z-10 mb-10">
+    <section id="contact" class="py-14 sm:py-18 relative z-10 mb-10">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="bg-brand-dark rounded-[2rem] sm:rounded-[3rem] p-8 sm:p-12 md:p-16 relative overflow-hidden text-white shadow-2xl text-center"
                 data-aos="zoom-in">
@@ -1119,6 +1151,50 @@
     </section>
 
     <script>
+        // ==========================================
+        // Lenis Smooth Scrolling Engine Initialization
+        // ==========================================
+        let lenis = null;
+        if (typeof Lenis !== 'undefined') {
+            lenis = new Lenis({
+                duration: 1.1,
+                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                orientation: 'vertical',
+                gestureOrientation: 'vertical',
+                smoothWheel: true,
+                wheelMultiplier: 1.0,
+                touchMultiplier: 1.5,
+                infinite: false
+            });
+
+            function raf(time) {
+                lenis.raf(time);
+                requestAnimationFrame(raf);
+            }
+            requestAnimationFrame(raf);
+
+            // Sync Lenis scroll with AOS animations
+            lenis.on('scroll', () => {
+                if (typeof AOS !== 'undefined') {
+                    AOS.refresh();
+                }
+            });
+
+            // Smooth internal anchor links with Lenis
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const targetId = this.getAttribute('href');
+                    if (targetId && targetId !== '#') {
+                        const targetElem = document.querySelector(targetId);
+                        if (targetElem) {
+                            e.preventDefault();
+                            lenis.scrollTo(targetElem, { offset: -70, duration: 1.1 });
+                        }
+                    }
+                });
+            });
+        }
+
         // Preloader Logic and Animation Initialization
         window.addEventListener('load', () => {
             const preloader = document.getElementById('preloader');
@@ -1188,7 +1264,7 @@
         canvas.height = window.innerHeight;
 
         let particlesArray = [];
-        const numberOfParticles = window.innerWidth < 768 ? 30 : 70; // Slightly reduced for performance
+        const numberOfParticles = window.innerWidth < 768 ? 20 : 40; // Slightly reduced for performance
 
         class Particle {
             constructor() {
